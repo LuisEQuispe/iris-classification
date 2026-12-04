@@ -1,0 +1,46 @@
+# Local Python environment
+.venv/
+
+# Python bytecode and notebook checkpoints
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+*.env
+*.env.*
+
+# Caches and temporary files
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.ipython/
+*.tmp
+*.temp
+*.log
+*~
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Private AI instructions and internal coordination
+AGENTS.md
+AGENTS.override.md
+CLAUDE.md
+GEMINI.md
+.github/copilot-instructions.md
+.github/instructions/
+.agents/
+.claude/
+.codex/
+/prompts/
+/conversations/
+/internal/
+/coordination/
