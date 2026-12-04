@@ -42,6 +42,8 @@ Fase 04: DummyClassifier (clase más frecuente) y el pipeline StandardScaler →
 | Dummy | 0.3362 ± 0.0065 | 0.1121 ± 0.0022 | 0.3333 ± 0.0000 | 0.1677 ± 0.0024 |
 | KNN | 0.9572 ± 0.0533 | 0.9593 ± 0.0530 | 0.9560 ± 0.0559 | 0.9561 ± 0.0554 |
 
-Los valores son medias ± desviación estándar muestral entre folds; véase la [comparación gráfica](reports/figures/cross_validation_baseline_knn.png). Se propone F1 macro para la selección posterior. La prueba sigue reservada y el modelo definitivo aún no se ha elegido.
+Los valores son medias ± desviación estándar muestral entre folds; véase la [comparación gráfica](reports/figures/cross_validation_baseline_knn.png). Se propone F1 macro para la selección posterior. Al cierre de la Fase 04, la selección seguía pendiente.
 
-El notebook se ejecutó desde kernels limpios del entorno virtual. Las figuras PNG se inspeccionaron; la visualización interactiva en el editor sigue pendiente de confirmación.
+Fase 05: se compararon 28 KNN (siete valores de k, dos ponderaciones, con y sin escalado) y 12 árboles Gini (cuatro profundidades y tres tamaños mínimos de hoja) en los mismos folds. El criterio fue mayor F1 macro medio, menor DE muestral y, ante igualdad, el orden fijo de candidatos. Ganó KNN sin escalado, cinco vecinos, pesos por distancia y distancia euclidiana: F1 macro 0.9738 (DE 0.0396), frente a 0.9561 del KNN inicial y 0.9376 del mejor árbol. La selección puede ser optimista porque se comparó y seleccionó sobre los mismos folds. El estimador queda sin ajustar y las 30 observaciones de prueba siguen reservadas.
+
+Figuras: [efecto de los hiperparámetros KNN](reports/figures/knn_hyperparameter_comparison.png) y [comparación por fold](reports/figures/model_selection_comparison.png). El editor representa notebooks; la ejecución interactiva desde su interfaz sigue sin confirmarse.
