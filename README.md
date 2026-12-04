@@ -52,4 +52,12 @@ Fase 06: se ajustó una copia del KNN seleccionado con las 119 observaciones de 
 
 Figuras finales: [matriz de confusión](reports/figures/test_confusion_matrix.png) y [comparación de validación y prueba](reports/figures/final_evaluation_comparison.png). El notebook completo se verificó desde dos kernels limpios. El resultado perfecto se limita a esta muestra: un error cambia Accuracy en unos 3.33 puntos porcentuales. La selección sobre los mismos folds puede producir optimismo y las diferencias entre procedimientos no prueban por sí solas sobreajuste. El resultado no implica infalibilidad ni preparación para producción. La configuración se mantiene fija y los resultados de prueba no se usarán para nuevas decisiones de selección.
 
-El editor representa notebooks; la ejecución interactiva desde su interfaz sigue sin confirmarse. La Fase 07 aún no se ha iniciado.
+Fase 07: inferencia educativa implementada con `predict_iris(sepal_length, sepal_width, petal_length, petal_width)`, reutilizando `final_model` sin reajuste. Devuelve código de clase, especie y puntuaciones por especie. Tras ejecutar las celdas anteriores del notebook, por ejemplo:
+
+```python
+predict_iris(5.05, 3.45, 1.48, 0.24)
+```
+
+Las medidas deben ser números reales, finitos y positivos en centímetros. La función rechaza entradas inválidas y advierte si alguna medida sale del rango observado en entrenamiento. Se muestran cinco ejemplos sintéticos, incluido uno de solapamiento y otro fuera de rango, sin atribuirles etiquetas verificadas ni calcular Accuracy. Véase la [figura de inferencia](reports/figures/inference_examples.png). Las puntuaciones proceden de votos ponderados por distancia, no son probabilidades calibradas ni garantías de acierto; incluso una puntuación de 1.0 puede aparecer fuera del rango conocido. La comprobación de rangos no detecta todas las formas de datos fuera de distribución.
+
+El editor representa notebooks; la ejecución interactiva desde su interfaz sigue sin confirmarse.
