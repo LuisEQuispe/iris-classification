@@ -4,6 +4,8 @@
 
 Proyecto educativo de portafolio para clasificar flores como **setosa**, **versicolor** o **virginica** a partir de la longitud y anchura del sépalo y del pétalo, en centímetros. El [notebook principal](notebooks/iris_classification.ipynb) integra análisis, comparación de modelos, evaluación e inferencia. No es un sistema de producción.
 
+Repositorio: [LuisEQuispe/iris-classification](https://github.com/LuisEQuispe/iris-classification). El desarrollo, la evaluación y la documentación del proyecto están completos.
+
 ## Resultados principales
 
 - **F1 macro medio en validación cruzada: 97.38 %.**
@@ -92,7 +94,14 @@ Python **3.14.0 de 64 bits**, venv y pip; NumPy **2.5.5**, Pandas **3.1.2**, Mat
 
 ## Instalación y reproducción
 
-Desde la raíz del proyecto en Windows PowerShell, con Python 3.14 de 64 bits disponible:
+En Windows PowerShell, clona el repositorio y entra en su carpeta:
+
+```powershell
+git clone https://github.com/LuisEQuispe/iris-classification.git
+cd iris-classification
+```
+
+Desde la raíz del proyecto, con Python 3.14 de 64 bits disponible:
 
 ```powershell
 python -m venv .venv
@@ -115,6 +124,7 @@ Se verificó la ejecución completa mediante el protocolo de Jupyter con kernels
 iris-classification/
 ├── .gitignore
 ├── README.md
+├── LICENSE
 ├── requirements.txt
 ├── notebooks/
 │   └── iris_classification.ipynb
@@ -138,4 +148,8 @@ iris-classification/
 - [Fisher, R. (1936). Iris. DOI: 10.24432/C56C76](https://doi.org/10.24432/C56C76).
 - [Documentación de scikit-learn](https://scikit-learn.org/stable/).
 
-UCI declara CC BY 4.0 para su versión. Esa declaración no se atribuye automáticamente al código de este proyecto ni implica que las versiones de datos sean idénticas. La licencia del código está pendiente de aprobación; aún no se ha incorporado una licencia al repositorio.
+UCI declara CC BY 4.0 para su versión. Esa declaración no se atribuye automáticamente al código de este proyecto ni implica que las versiones de datos sean idénticas. Las condiciones de terceros y del dataset se conservan por separado.
+
+## Licencia
+
+El código original del proyecto se ofrece bajo la [licencia MIT](LICENSE), copyright 2026 LuisEQuispe, en la medida en que existan derechos para licenciarlo. Esta licencia no sustituye las licencias de terceros ni las condiciones aplicables al dataset.
