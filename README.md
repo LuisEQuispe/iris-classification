@@ -27,6 +27,14 @@ Fase 01: configuración validada y registrada en el commit inicial, con identida
 
 Fase 02: carga e inspección inicial implementadas en el notebook principal y ejecutadas desde un kernel limpio del entorno virtual. Iris contiene 150 observaciones, cuatro características predictoras y tres clases con 50 muestras cada una. No hay valores faltantes; se detectó una repetición adicional (índices 101 y 142), conservada sin alterar los datos originales.
 
-La ejecución del notebook mediante el protocolo de Jupyter está verificada. Se solicitó su apertura en el editor, pero la visualización y la selección del kernel desde la interfaz quedan pendientes de confirmación manual. No se han dividido los datos ni realizado análisis exploratorio detallado, gráficos o entrenamiento.
+Fase 03: preparación y análisis exploratorio de entrenamiento completados. Los 150 registros originales permanecen intactos. La copia de modelado contiene 149 filas: conserva el índice 101 y omite el 142, sin reiniciar índices. No hay medidas idénticas con etiquetas contradictorias. Esta decisión conservadora evita observaciones idénticas en distintas particiones; no supone un error de origen.
+
+La división usa `train_test_split(test_size=0.20, random_state=42, stratify=y, shuffle=True)`. Entrenamiento contiene 119 filas (40 setosa, 40 versicolor, 39 virginica) y prueba 30 (10 por especie). Se verificaron correspondencia de etiquetas, cobertura y ausencia de índices o combinaciones de medidas compartidos. La prueba se reserva para la Fase 06; solo se inspeccionaron sus dimensiones y frecuencias de etiquetas para comprobar la división.
+
+En entrenamiento, las medias de longitud y anchura de pétalos son 3.762 y 1.197 cm, con desviaciones estándar de 1.771 y 0.764 cm. Sus medidas separan visualmente setosa de las otras especies; versicolor y virginica presentan solapamientos. Longitud y anchura de pétalos tienen correlación de Pearson 0.963. Las dispersiones diferentes justifican considerar estandarización dentro del futuro pipeline de KNN. Estas observaciones no prueban capacidad predictiva ni causalidad y no se han descartado características ni valores atípicos.
+
+Figuras de entrenamiento: [histogramas](reports/figures/training_feature_histograms.png), [dispersión de sépalos y pétalos](reports/figures/training_sepal_petal_scatter.png), [diagramas de caja](reports/figures/training_feature_boxplots.png) y [correlación entre predictoras](reports/figures/training_feature_correlation.png).
+
+El notebook completo se ejecutó desde kernels limpios del entorno virtual, tanto desde la raíz como desde su carpeta. Las figuras PNG se inspeccionaron; la visualización y la selección del kernel en el editor siguen pendientes de confirmación manual. No se han entrenado modelos ni aplicado estandarización.
 
 Se prevén DummyClassifier como referencia, KNN con estandarización dentro de un pipeline y comparación posterior con un árbol de decisión; regresión logística será opcional. La selección se realizará con validación cruzada sobre entrenamiento, reservando el conjunto de prueba para la evaluación final. Todavía no hay métricas ni resultados experimentales.
