@@ -2,9 +2,7 @@
 
 ## Descripción
 
-Proyecto educativo de portafolio para clasificar flores como **setosa**, **versicolor** o **virginica** a partir de la longitud y anchura del sépalo y del pétalo, en centímetros. El [notebook principal](notebooks/iris_classification.ipynb) integra análisis, comparación de modelos, evaluación e inferencia. No es un sistema de producción.
-
-Repositorio: [LuisEQuispe/iris-classification](https://github.com/LuisEQuispe/iris-classification). El desarrollo, la evaluación y la documentación del proyecto están completos.
+Proyecto educativo de portafolio para clasificar flores como **setosa**, **versicolor** o **virginica** a partir de cuatro medidas numéricas: longitud y anchura del sépalo y del pétalo, en centímetros. No realiza reconocimiento de fotografías. El [notebook principal](notebooks/iris_classification.ipynb) integra análisis, comparación de modelos, evaluación e inferencia. No es un sistema de producción.
 
 ## Resultados principales
 
@@ -90,7 +88,7 @@ Las puntuaciones de `predict_proba` proceden de votos ponderados por distancia, 
 
 ## Tecnologías
 
-Python **3.14.0 de 64 bits**, venv y pip; NumPy **2.5.5**, Pandas **3.1.2**, Matplotlib **3.11.2**, scikit-learn **1.9.1** e ipykernel **7.4.0**. Notebook Jupyter en el editor con Python, Pylance y Jupyter; Git local y CPU. El trabajo se realizó con asistencia de IA para implementación y revisión.
+Python **3.14.0 de 64 bits**, venv y pip; NumPy **2.5.5**, Pandas **3.1.2**, Matplotlib **3.11.2**, scikit-learn **1.9.1** e ipykernel **7.4.0**. Jupyter Notebook, Git y ejecución en CPU. El trabajo se realizó con asistencia de IA para implementación y revisión.
 
 ## Instalación y reproducción
 
@@ -114,7 +112,7 @@ python -m venv .venv
 
 Si `python` apunta a un alias de Windows, sustituye el primer ejecutable por el de tu instalación de Python 3.14. No hace falta activar el entorno ni cambiar políticas de ejecución. En un entorno preparado, omite creación e instalación.
 
-Abre la carpeta en el editor, ejecuta `Python: Select Interpreter` y selecciona `.venv\Scripts\python.exe`. Abre el notebook, elige ese entorno en `Select Kernel` → `Python Environments`, reinicia el kernel y ejecuta `Run All`. Las rutas funcionan desde la raíz o desde la carpeta del notebook; se regeneran las diez figuras.
+Abre el notebook en un editor compatible con Jupyter, selecciona `.venv\Scripts\python.exe` como kernel y ejecuta todas las celdas en orden desde un kernel limpio. Las rutas funcionan desde la raíz o desde la carpeta del notebook; se regeneran las diez figuras.
 
 Se verificó la ejecución completa mediante el protocolo de Jupyter con kernels limpios del entorno virtual; la ejecución interactiva desde los controles del editor no se ha confirmado. Las cinco versiones directas coinciden con `requirements.txt` y `pip check` no detectó incompatibilidades. Las dependencias transitivas no están fijadas: no es un bloqueo completo.
 
