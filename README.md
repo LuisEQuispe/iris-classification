@@ -35,6 +35,13 @@ En entrenamiento, las medias de longitud y anchura de pétalos son 3.762 y 1.197
 
 Figuras de entrenamiento: [histogramas](reports/figures/training_feature_histograms.png), [dispersión de sépalos y pétalos](reports/figures/training_sepal_petal_scatter.png), [diagramas de caja](reports/figures/training_feature_boxplots.png) y [correlación entre predictoras](reports/figures/training_feature_correlation.png).
 
-El notebook completo se ejecutó desde kernels limpios del entorno virtual, tanto desde la raíz como desde su carpeta. Las figuras PNG se inspeccionaron; la visualización y la selección del kernel en el editor siguen pendientes de confirmación manual. No se han entrenado modelos ni aplicado estandarización.
+Fase 04: DummyClassifier (clase más frecuente) y el pipeline StandardScaler → KNN (cinco vecinos, pesos uniformes y distancia euclidiana) se compararon en los mismos cinco folds estratificados de entrenamiento, con mezcla y semilla 42.
 
-Se prevén DummyClassifier como referencia, KNN con estandarización dentro de un pipeline y comparación posterior con un árbol de decisión; regresión logística será opcional. La selección se realizará con validación cruzada sobre entrenamiento, reservando el conjunto de prueba para la evaluación final. Todavía no hay métricas ni resultados experimentales.
+| Modelo | Accuracy | Precision macro | Recall macro | F1 macro |
+|---|---:|---:|---:|---:|
+| Dummy | 0.3362 ± 0.0065 | 0.1121 ± 0.0022 | 0.3333 ± 0.0000 | 0.1677 ± 0.0024 |
+| KNN | 0.9572 ± 0.0533 | 0.9593 ± 0.0530 | 0.9560 ± 0.0559 | 0.9561 ± 0.0554 |
+
+Los valores son medias ± desviación estándar muestral entre folds; véase la [comparación gráfica](reports/figures/cross_validation_baseline_knn.png). Se propone F1 macro para la selección posterior. La prueba sigue reservada y el modelo definitivo aún no se ha elegido.
+
+El notebook se ejecutó desde kernels limpios del entorno virtual. Las figuras PNG se inspeccionaron; la visualización interactiva en el editor sigue pendiente de confirmación.
